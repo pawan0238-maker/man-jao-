@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(to right, #ff758c, #ff7eb3);
+  font-family: Arial;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  color: white;
+}
+
+h1 {
+  font-size: 2.5rem;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin: 10px;
+}
+
+#yesBtn {
+  background: red;
+  color: white;
+}
+
+#noBtn {
+  background: black;
+  color: white;
+  position: absolute;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Mitali ❤️</h1>
+  <h2>Will you be my Valentine?</h2>
+
+  <button id="yesBtn">Yes 💖</button>
+  <button id="noBtn">No 😢</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+
+const messages = [
+  "Are you sure? 😢",
+  "Think again 😭",
+  "Last chance 😳",
+  "Single rehna hai kya? 😏",
+  "Please maan jao ❤️"
+];
+
+let i = 0;
+
+noBtn.addEventListener("mouseover", () => {
+  noBtn.innerText = messages[i % messages.length];
+  i++;
+
+  const x = Math.random() * window.innerWidth;
+  const y = Math.random() * window.innerHeight;
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+document.getElementById("yesBtn").onclick = () => {
+  document.body.innerHTML = "<h1 style='color:white;text-align:center;margin-top:20%'>Yayyy ❤️🥰</h1>";
+};
+</script>
+
+</body>
+</html>
